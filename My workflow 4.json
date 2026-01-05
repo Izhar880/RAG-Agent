@@ -1,0 +1,254 @@
+{
+  "name": "My workflow 4",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "255cdc82-5454-4382-afdd-81070767afd3",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "19qh2Mb9owuCvGWdZC-wE2EQi3SbLnESJXhfVFz11K6k",
+          "mode": "list",
+          "cachedResultName": "StudentPerformanceFactors",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19qh2Mb9owuCvGWdZC-wE2EQi3SbLnESJXhfVFz11K6k/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 507388429,
+          "mode": "list",
+          "cachedResultName": "StudentPerformanceFactors",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19qh2Mb9owuCvGWdZC-wE2EQi3SbLnESJXhfVFz11K6k/edit#gid=507388429"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "99780be5-a8cf-4c63-ba39-eaa0971061f2",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "qdq2WeBeqGBYfCyj",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "477cd9d9-bcc2-4d2b-8ab9-d3b2c2cc25f8",
+              "leftValue": "={{ $json.Exam_Score }}",
+              "rightValue": 90,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "3f601844-fbc7-45a4-80d9-b31da0119890",
+      "name": "Grade A Best"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.Gender }}",
+                    "rightValue": "Male",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "9ed68634-aa50-47c6-a5f9-cd662826a45d"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "48929f1a-6fcd-4729-b497-7d4b5a3eecd3",
+                    "leftValue": "={{ $json.Gender }}",
+                    "rightValue": "Female",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        672,
+        0
+      ],
+      "id": "33019d83-b19e-47af-9454-d0f019d6d3d6",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "sendTo": "izharulhaq606@gmail.com",
+        "subject": "Male",
+        "message": "=Following are the details of this Male: {{ $json.School_Type }}\n{{ $json.Family_Income }}\n{{ $json.Physical_Activity }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        896,
+        -96
+      ],
+      "id": "0b8da0fa-750d-4070-8513-983a7480839a",
+      "name": "Send a message",
+      "webhookId": "b0b9bcde-44f1-4a52-8118-66dd683eacb0",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "etzFLhi8fMg08RaH",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "ziyarmal111@gmail.com",
+        "subject": "Female",
+        "message": "These are the females who have scored 95 and above",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        896,
+        96
+      ],
+      "id": "87f63eda-b040-4b1e-ae16-d55bf3001dca",
+      "name": "Send a message1",
+      "webhookId": "3fdb541b-c8ef-4314-a69d-c93f64bf78ec",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "etzFLhi8fMg08RaH",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Grade A Best",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Grade A Best": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "bf18f330-6941-48d6-9d22-011e1d9b0ad8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7e47a2bdb5de448b5bf9b3e308547538f19f110bbb3fdfc16393141f5f656e8b"
+  },
+  "id": "R1mqyjpieflnZAG0",
+  "tags": []
+}
